@@ -32,7 +32,7 @@
           <img src="assets/board.webp" alt="Материнская плата">
         </figure>
       </div>
-      <section class="panel">
+      <section class="panel build-workspace">
         <form class="filter-form" aria-label="Параметры сборки">
           <label>Процессор<select id="cpu" name="cpu">
               <option value="0" selected>Альфа 4</option>
@@ -53,7 +53,18 @@
           <button type="reset" class="filter-form__reset">Сбросить</button>
         </form>
         <button type="button" class="filter-form__reset try-conflict">Показать пример конфликта</button>
-        <div id="result" class="result" role="status"></div>
+        <div class="build-workspace__review">
+          <dl class="checks" aria-label="Проверяемые параметры">
+            <div id="socket-check"><dt>Сокет</dt><dd></dd></div>
+            <div id="memory-check"><dt>Память</dt><dd></dd></div>
+          </dl>
+          <div id="result" class="result" role="status"></div>
+          <div class="build-actions">
+            <button type="button" class="filter-form__reset" id="save-build">Сохранить сборку</button>
+            <button type="button" class="filter-form__reset" id="restore-build" disabled>Открыть сохранённую</button>
+          </div>
+          <p id="save-status" role="status"></p>
+        </div>
       </section>
     </main>
     <footer>Атлас ПК · Компьютерные комплектующие · <a href="assets/CREDITS.md">Авторы фотографий</a>

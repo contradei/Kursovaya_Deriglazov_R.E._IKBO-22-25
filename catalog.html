@@ -39,68 +39,77 @@
         <button type="reset" class="filter-form__reset">Сбросить</button>
       </form>
       <p id="count" aria-live="polite"></p>
-      <section class="card-grid">
-        <article class="card" data-category="Вычисления">
+      <div class="catalog-workspace">
+      <section class="component-index" aria-label="Компоненты">
+        <article class="card" data-category="Вычисления" data-component="cpu">
           <div class="card__media">
             <img src="assets/cpu.webp" alt="Процессор" loading="lazy">
           </div>
           <div class="card__body">
             <small>Вычисления</small>
-            <h3>Процессор</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="cpu">Процессор</button></h3>
             <p>Выполняет инструкции программ. При выборе учитывают назначение компьютера, число ядер и совместимость с платой.</p>
           </div>
         </article>
-        <article class="card" data-category="Платформа">
+        <article class="card" data-category="Платформа" data-component="board">
           <div class="card__media">
             <img src="assets/board.webp" alt="Материнская плата" loading="lazy">
           </div>
           <div class="card__body">
             <small>Платформа</small>
-            <h3>Материнская плата</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="board">Материнская плата</button></h3>
             <p>Связывает процессор, память и устройства расширения. Уточните сокет, тип памяти и список поддерживаемых процессоров.</p>
           </div>
         </article>
-        <article class="card" data-category="Память">
+        <article class="card" data-category="Память" data-component="memory">
           <div class="card__media">
             <img src="assets/memory.webp" alt="Модуль оперативной памяти" loading="lazy">
           </div>
           <div class="card__body">
             <small>Память</small>
-            <h3>Оперативная память</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="memory">Оперативная память</button></h3>
             <p>Хранит данные работающих программ. Модули DDR4 и DDR5 различаются электрически и механически.</p>
           </div>
         </article>
-        <article class="card" data-category="Вычисления">
+        <article class="card" data-category="Вычисления" data-component="gpu">
           <div class="card__media">
             <img src="assets/gpu.webp" alt="Видеокарта" loading="lazy">
           </div>
           <div class="card__body">
             <small>Вычисления</small>
-            <h3>Видеокарта</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="gpu">Видеокарта</button></h3>
             <p>Обрабатывает графику. Для установки проверьте длину карты, свободные слоты корпуса и разъёмы питания.</p>
           </div>
         </article>
-        <article class="card" data-category="Память">
+        <article class="card" data-category="Память" data-component="ssd">
           <div class="card__media">
             <img src="assets/ssd.webp" alt="Твердотельный накопитель" loading="lazy">
           </div>
           <div class="card__body">
             <small>Память</small>
-            <h3>Накопитель SSD</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="ssd">Накопитель SSD</button></h3>
             <p>Хранит систему, приложения и файлы после выключения питания. Для M.2 проверьте длину модуля и интерфейс слота.</p>
           </div>
         </article>
-        <article class="card" data-category="Питание">
+        <article class="card" data-category="Питание" data-component="psu">
           <div class="card__media">
             <img src="assets/psu.webp" alt="Блок питания" loading="lazy">
           </div>
           <div class="card__body">
             <small>Питание</small>
-            <h3>Блок питания</h3>
+            <h3><button type="button" class="component-trigger" aria-controls="component-detail" aria-pressed="false" data-select="psu">Блок питания</button></h3>
             <p>Преобразует сетевое напряжение для компонентов. Учитывайте мощность, разъёмы и формат корпуса.</p>
           </div>
         </article>
       </section>
+      <section id="component-detail" class="component-detail" aria-label="Выбранная деталь">
+        <div id="component-content" aria-live="polite"></div>
+        <label id="component-cpu" hidden>Учебный профиль процессора
+          <select id="component-profile"></select>
+        </label>
+        <a id="component-action" class="filter-form__reset" href="build.html" hidden>К проверке сборки →</a>
+      </section>
+      </div>
     </main>
     <footer>Атлас ПК · Компьютерные комплектующие · <a href="assets/CREDITS.md">Авторы фотографий</a>
     </footer>

@@ -25,13 +25,28 @@
     <main id="main">
       <section class="hero">
         <div>
-          <span class="hero__caption">Справочник по устройству ПК</span>
-          <h1>Компьютер <em>изнутри</em>
+          <span class="hero__caption">Интерактивный атлас</span>
+          <h1>ПК <em>изнутри</em>
           </h1>
-          <p>Разберитесь, за что отвечает каждая деталь, и проверьте, подойдут ли друг другу компоненты вашей сборки.</p>
+          <p>Выберите метку на иллюстрации и узнайте, что делает деталь. Затем сравните процессоры или проверьте учебную сборку.</p>
           <a class="hero__action" href="catalog.html">Изучить комплектующие →</a>
         </div>
-        <img src="assets/hero.webp" alt="Компьютерные комплектующие крупным планом">
+        <div class="atlas-map">
+          <img src="assets/hero.webp" alt="Внутренняя часть настольного компьютера">
+          <div class="atlas-map__points" aria-label="Компоненты компьютера">
+            <button type="button" class="atlas-map__point atlas-map__point--cpu" data-part="cpu" aria-controls="atlas-focus" aria-pressed="true">Процессор</button>
+            <button type="button" class="atlas-map__point atlas-map__point--board" data-part="board" aria-controls="atlas-focus" aria-pressed="false">Плата</button>
+            <button type="button" class="atlas-map__point atlas-map__point--gpu" data-part="gpu" aria-controls="atlas-focus" aria-pressed="false">Видеокарта</button>
+          </div>
+        </div>
+      </section>
+      <section id="atlas-focus" class="atlas-focus" aria-labelledby="atlas-focus-title">
+        <p>Выбранная деталь</p>
+        <div aria-live="polite">
+          <h2 id="atlas-focus-title">Процессор</h2>
+          <p id="atlas-focus-text">Выполняет инструкции программ и устанавливается в сокет материнской платы.</p>
+        </div>
+        <a id="atlas-focus-link" href="catalog.html?part=cpu">Открыть в каталоге →</a>
       </section>
       <h2>Практикум</h2>
       <div class="card-grid">
