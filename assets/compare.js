@@ -11,7 +11,12 @@ export function initCompare() {
     body.replaceChildren();
     for (const [key, title] of Object.entries({socket:'Сокет',memory:'Память',cores:'Ядра',threads:'Потоки'})) {
       const row = body.insertRow();
-      for (const value of [title, a[key], b[key]]) row.insertCell().textContent = value;
+      row.classList.toggle('is-different', a[key] !== b[key]);
+      const parameter = document.createElement('th');
+      parameter.scope = 'row';
+      parameter.textContent = title;
+      row.append(parameter);
+      for (const value of [a[key], b[key]]) row.insertCell().textContent = value;
     }
   }
   first.addEventListener('change', compare);
