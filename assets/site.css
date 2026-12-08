@@ -110,3 +110,54 @@ footer { border-top: 1px solid var(--line); padding: 20px 0; color: var(--muted)
 .skip:focus { left: 8px; top: 8px; z-index: 4; background: var(--surface); }
 :focus-visible { outline: 3px solid #a94c04; outline-offset: 2px; }
 [hidden] { display: none !important; }
+/* Section accents, navigation feedback and task-specific motion. */
+.page-index { --accent: #28664d; }
+.page-catalog { --accent: #176568; }
+.page-compare { --accent: #514386; }
+.page-build { --accent: #925117; }
+.page-glossary { --accent: #375d8b; }
+nav a[aria-current] { box-shadow: inset 0 -3px var(--accent); }
+.page-catalog h1, .intro { border-inline-start: 5px solid var(--accent); }
+.page-catalog h1 { padding-inline-start: 14px; }
+.page-catalog .card, .page-compare tbody tr, .page-build .result { border-color: var(--line); }
+.page-compare .panel, .page-build .panel { border-top: 4px solid var(--accent); }
+.page-compare .is-different td { background: var(--tint); font-weight: 650; }
+.page-build .result { border-left-color: #608c3b; }
+.page-build .result--invalid { border-left-color: #a85330; }
+.page-build .try-conflict { margin-top: 16px; }
+.page-glossary details[open] { border-inline-start: 4px solid var(--accent); }
+.page-glossary summary:hover { text-decoration: underline; }
+
+@keyframes enter-page {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-focus {
+  from { opacity: .48; transform: scale(1.09); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes enter-card {
+  from { opacity: .3; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes open-definition {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: enter-page .32s ease-out both; }
+  .hero img { animation: hero-focus .75s ease-out both; }
+  .card, .card__media img, nav a, .try-conflict { transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 9px 24px #17292322; }
+  .card:hover img, .card:focus-visible img { transform: scale(1.07); }
+  .page-catalog .card:not([hidden]) { animation: enter-card .35s ease-out backwards; }
+  .page-catalog .card:nth-child(3n + 2) { animation-delay: 45ms; }
+  .page-catalog .card:nth-child(3n + 3) { animation-delay: 90ms; }
+  .page-compare tbody tr { animation: enter-page .29s ease-out backwards; }
+  .page-compare tbody tr:nth-child(2) { animation-delay: 35ms; }
+  .page-compare tbody tr:nth-child(3) { animation-delay: 70ms; }
+  .page-compare tbody tr:nth-child(4) { animation-delay: 105ms; }
+  .page-glossary details[open] p { animation: open-definition .32s ease-out both; }
+  .try-conflict:hover { transform: translateY(-2px); }
+}
